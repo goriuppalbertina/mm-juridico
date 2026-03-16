@@ -1,0 +1,1906 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estudio Jurídico | Asesoramiento Legal Profesional</title>
+  <meta name="description" content="Estudio jurídico especializado en derecho civil, comercial y laboral. Asesoramiento legal claro, confiable y personalizado." />
+
+  <!-- Google Fonts: Cormorant Garamond (display) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================
+       VARIABLES & RESET
+    ========================================================= */
+    :root {
+      --cream:      #F7F4EF;
+      --white:      #FFFFFF;
+      --ink:        #1A1A18;
+      --ink-soft:   #3D3D3A;
+      --gold:       #B8975A;
+      --gold-light: #D4B483;
+      --border:     rgba(26,26,24,0.12);
+      --shadow:     0 4px 40px rgba(26,26,24,0.08);
+
+      --ff-display: 'Cormorant Garamond', Georgia, serif;
+      --ff-body:    'DM Sans', sans-serif;
+
+      --radius: 2px;
+      --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: var(--ff-body);
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; }
+    a   { color: inherit; text-decoration: none; }
+
+    /* =========================================================
+       TYPOGRAPHY HELPERS
+    ========================================================= */
+    .display {
+      font-family: var(--ff-display);
+      font-weight: 300;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .overline {
+      font-family: var(--ff-body);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* =========================================================
+       LAYOUT UTILITIES
+    ========================================================= */
+    .container {
+      width: min(1160px, 94vw);
+      margin-inline: auto;
+    }
+
+    section { padding-block: 100px; }
+
+    /* =========================================================
+       NAVIGATION
+    ========================================================= */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 900;
+      padding: 22px 0;
+      transition: var(--transition);
+    }
+
+    #navbar.scrolled {
+      background: rgba(247,244,239,0.96);
+      backdrop-filter: blur(12px);
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 20px rgba(26,26,24,0.06);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .nav-logo-name {
+      font-family: var(--ff-display);
+      font-size: 1.25rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+
+    .nav-logo-sub {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 400;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      position: relative;
+      padding-bottom: 2px;
+      transition: color var(--transition);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width var(--transition);
+    }
+
+    .nav-links a:hover { color: var(--ink); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 10px 22px;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      transition: var(--transition);
+    }
+
+    .nav-cta:hover {
+      background: var(--ink);
+      color: var(--cream);
+    }
+
+    /* Mobile menu */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px; height: 1.5px;
+      background: var(--ink);
+      transition: var(--transition);
+    }
+
+    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--cream);
+      z-index: 800;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      font-family: var(--ff-display);
+      font-size: 2.2rem;
+      font-weight: 300;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      transition: color var(--transition);
+    }
+
+    .mobile-menu a:hover { color: var(--gold); }
+
+    /* =========================================================
+       HERO
+    ========================================================= */
+    #hero {
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      position: relative;
+      padding-block: 0;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      padding: 120px 60px 80px min(8vw, 80px);
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 40px; height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-title {
+      font-size: clamp(3rem, 5.5vw, 6rem);
+      margin-bottom: 28px;
+      color: var(--ink);
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-tagline {
+      font-size: 1rem;
+      color: var(--ink-soft);
+      font-weight: 300;
+      max-width: 420px;
+      line-height: 1.8;
+      margin-bottom: 48px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    /* Primary Button */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 32px;
+      background: var(--ink);
+      color: var(--cream);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: 1px solid var(--ink);
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+
+    .btn-primary:hover::before { transform: scaleX(1); }
+    .btn-primary span { position: relative; z-index: 1; }
+
+    .btn-primary:hover {
+      border-color: var(--gold);
+      color: var(--cream);
+    }
+
+    /* Secondary/Ghost Button */
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      border-bottom: 1px solid var(--border);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .hero-right {
+      position: relative;
+      height: 100%;
+      min-height: 100svh;
+      overflow: hidden;
+    }
+
+    /* Placeholder image – elegant dark background with pattern */
+    .hero-image-wrap {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(160deg, #1A1A18 0%, #2C2B27 60%, #3D3830 100%);
+    }
+
+    .hero-image-wrap::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 59px,
+          rgba(184,151,90,0.07) 60px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 59px,
+          rgba(184,151,90,0.07) 60px
+        );
+    }
+
+    .hero-image-wrap::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 50%;
+      background: linear-gradient(to top, rgba(26,26,24,0.5), transparent);
+    }
+
+    .hero-image-text {
+      position: absolute;
+      bottom: 48px;
+      left: 48px;
+      z-index: 2;
+      color: rgba(247,244,239,0.5);
+      font-family: var(--ff-display);
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    /* Decorative vertical line */
+    .hero-line {
+      position: absolute;
+      left: 50%;
+      top: 20%;
+      bottom: 20%;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    /* =========================================================
+       SECTION HEADERS (shared)
+    ========================================================= */
+    .section-header {
+      margin-bottom: 64px;
+    }
+
+    .section-header .overline {
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-header .overline::before {
+      content: '';
+      display: block;
+      width: 30px; height: 1px;
+      background: var(--gold);
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      font-weight: 300;
+    }
+
+    .section-body {
+      font-size: 1rem;
+      color: var(--ink-soft);
+      font-weight: 300;
+      max-width: 560px;
+      line-height: 1.9;
+      margin-top: 16px;
+    }
+
+    /* =========================================================
+       ABOGADOS / LAWYERS
+    ========================================================= */
+    #abogados {
+      background: var(--white);
+    }
+
+    .lawyers-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .lawyer-card {
+      background: var(--white);
+      padding: 56px 48px;
+      display: grid;
+      gap: 24px;
+      transition: var(--transition);
+    }
+
+    .lawyer-card:hover {
+      background: var(--cream);
+    }
+
+    .lawyer-photo {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Avatar placeholder */
+    .lawyer-avatar-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #2C2B27 0%, #3D3830 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--ff-display);
+      font-size: 2.5rem;
+      font-weight: 300;
+      color: var(--gold-light);
+      letter-spacing: -0.02em;
+    }
+
+    .lawyer-name {
+      font-family: var(--ff-display);
+      font-size: 1.7rem;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    .lawyer-specialty {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: -12px;
+    }
+
+    .lawyer-divider {
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.5;
+    }
+
+    .lawyer-bio {
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+      line-height: 1.85;
+      font-weight: 300;
+    }
+
+    .lawyer-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .tag {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border: 1px solid var(--border);
+      color: var(--ink-soft);
+    }
+
+    /* =========================================================
+       NUESTRO EQUIPO / ABOUT
+    ========================================================= */
+    #equipo {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .equipo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .equipo-text .section-body { max-width: 480px; }
+
+    .values-list {
+      display: grid;
+      gap: 0;
+    }
+
+    .value-item {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 20px;
+      align-items: start;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .value-item:first-child { border-top: 1px solid var(--border); }
+
+    .value-number {
+      font-family: var(--ff-display);
+      font-size: 0.85rem;
+      color: var(--gold);
+      font-style: italic;
+      padding-top: 2px;
+    }
+
+    .value-title {
+      font-family: var(--ff-display);
+      font-size: 1.15rem;
+      font-weight: 400;
+      margin-bottom: 6px;
+    }
+
+    .value-desc {
+      font-size: 0.87rem;
+      color: var(--ink-soft);
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    /* Background decorative text */
+    .equipo-bg-text {
+      position: absolute;
+      top: 50%;
+      right: -60px;
+      transform: translateY(-50%);
+      font-family: var(--ff-display);
+      font-size: clamp(100px, 14vw, 180px);
+      font-weight: 300;
+      color: rgba(26,26,24,0.03);
+      pointer-events: none;
+      white-space: nowrap;
+      user-select: none;
+      letter-spacing: -0.04em;
+    }
+
+    /* =========================================================
+       CITAS / BOOKING
+    ========================================================= */
+    #citas {
+      background: var(--ink);
+      color: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #citas .overline { color: var(--gold); }
+    #citas .section-title { color: var(--cream); }
+    #citas .section-body { color: rgba(247,244,239,0.65); }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    /* Google Calendar embed */
+    .calendar-wrapper {
+      border: 1px solid rgba(247,244,239,0.12);
+      overflow: hidden;
+      background: rgba(255,255,255,0.04);
+    }
+
+    .calendar-wrapper iframe {
+      display: block;
+      width: 100%;
+      height: 480px;
+      border: none;
+    }
+
+    /* If no embed is available, show placeholder */
+    .calendar-placeholder {
+      height: 480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      border: 1px dashed rgba(184,151,90,0.3);
+      color: rgba(247,244,239,0.4);
+      font-size: 0.85rem;
+      text-align: center;
+      padding: 32px;
+    }
+
+    .calendar-placeholder svg {
+      opacity: 0.4;
+      width: 48px; height: 48px;
+    }
+
+    .booking-info {
+      display: grid;
+      gap: 32px;
+    }
+
+    .booking-step {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(184,151,90,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--ff-display);
+      font-size: 0.9rem;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .step-content h4 {
+      font-family: var(--ff-display);
+      font-size: 1.05rem;
+      font-weight: 400;
+      margin-bottom: 4px;
+      color: var(--cream);
+    }
+
+    .step-content p {
+      font-size: 0.85rem;
+      color: rgba(247,244,239,0.55);
+      line-height: 1.75;
+      font-weight: 300;
+    }
+
+    .booking-cta-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-top: 8px;
+    }
+
+    /* Booking button (light version for dark bg) */
+    .btn-booking {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 32px;
+      background: var(--gold);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+    }
+
+    .btn-booking:hover {
+      background: var(--gold-light);
+    }
+
+    .booking-note {
+      font-size: 0.75rem;
+      color: rgba(247,244,239,0.35);
+      letter-spacing: 0.04em;
+    }
+
+    /* Decorative circles */
+    .deco-circle {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .deco-circle-1 {
+      width: 400px; height: 400px;
+      border: 1px solid rgba(184,151,90,0.08);
+      top: -100px; right: -100px;
+    }
+
+    .deco-circle-2 {
+      width: 700px; height: 700px;
+      border: 1px solid rgba(184,151,90,0.04);
+      top: -200px; right: -250px;
+    }
+
+    /* =========================================================
+       CONTACTO
+    ========================================================= */
+    #contacto {
+      background: var(--cream);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+    }
+
+    .contact-methods {
+      display: grid;
+      gap: 0;
+      align-content: start;
+    }
+
+    .contact-method {
+      display: flex;
+      gap: 20px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+      text-decoration: none;
+      color: var(--ink);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .contact-method:first-child { border-top: 1px solid var(--border); }
+
+    .contact-method:hover .cm-icon { background: var(--gold); color: var(--cream); }
+    .contact-method:hover .cm-title { color: var(--gold); }
+
+    .cm-icon {
+      width: 44px; height: 44px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: var(--transition);
+      color: var(--gold);
+    }
+
+    .cm-icon svg { width: 18px; height: 18px; }
+
+    .cm-content { flex: 1; }
+
+    .cm-label {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2px;
+    }
+
+    .cm-title {
+      font-family: var(--ff-display);
+      font-size: 1.05rem;
+      transition: color var(--transition);
+    }
+
+    .cm-sub {
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      font-weight: 300;
+      margin-top: 2px;
+    }
+
+    .cm-arrow {
+      color: var(--border);
+      transition: var(--transition);
+      font-size: 1.2rem;
+    }
+
+    .contact-method:hover .cm-arrow {
+      color: var(--gold);
+      transform: translateX(4px);
+    }
+
+    /* Contact Form */
+    .contact-form {
+      display: grid;
+      gap: 20px;
+    }
+
+    .form-group {
+      position: relative;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 14px 16px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 0;
+      font-family: var(--ff-body);
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--ink);
+      transition: var(--transition);
+      outline: none;
+      appearance: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--gold);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .btn-submit {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 32px;
+      background: var(--ink);
+      color: var(--cream);
+      font-family: var(--ff-body);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      width: 100%;
+      justify-content: center;
+    }
+
+    .btn-submit:hover { background: var(--gold); }
+
+    /* Form success */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 32px;
+      border: 1px solid rgba(184,151,90,0.3);
+    }
+
+    .form-success.visible { display: block; }
+
+    .form-success h4 {
+      font-family: var(--ff-display);
+      font-size: 1.4rem;
+      font-weight: 300;
+      margin-bottom: 8px;
+    }
+
+    .form-success p {
+      font-size: 0.87rem;
+      color: var(--ink-soft);
+    }
+
+    /* =========================================================
+       FOOTER
+    ========================================================= */
+    footer {
+      background: var(--ink);
+      color: rgba(247,244,239,0.5);
+      padding-block: 60px 40px;
+    }
+
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 60px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(247,244,239,0.08);
+      margin-bottom: 32px;
+    }
+
+    .footer-brand-name {
+      font-family: var(--ff-display);
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: 4px;
+    }
+
+    .footer-brand-sub {
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+
+    .footer-bio {
+      font-size: 0.85rem;
+      line-height: 1.8;
+      font-weight: 300;
+      max-width: 300px;
+    }
+
+    .footer-heading {
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    .footer-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .footer-list a {
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: rgba(247,244,239,0.5);
+      transition: color var(--transition);
+    }
+
+    .footer-list a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+    }
+
+    .footer-bottom span { color: rgba(247,244,239,0.3); }
+
+    /* =========================================================
+       FLOATING BUTTONS
+    ========================================================= */
+    .fab-group {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      z-index: 800;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .fab {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 20px;
+      border-radius: 0;
+      border: none;
+      cursor: pointer;
+      font-family: var(--ff-body);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: var(--transition);
+      box-shadow: 0 4px 24px rgba(26,26,24,0.2);
+      white-space: nowrap;
+    }
+
+    .fab-wa {
+      background: #25D366;
+      color: #fff;
+    }
+
+    .fab-wa:hover { background: #1ebe5d; }
+
+    .fab-calendar {
+      background: var(--ink);
+      color: var(--cream);
+    }
+
+    .fab-calendar:hover { background: var(--gold); }
+
+    .fab svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    /* =========================================================
+       SCROLL ANIMATIONS
+    ========================================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s cubic-bezier(0.4,0,0.2,1),
+                  transform 0.7s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* =========================================================
+       RESPONSIVE – TABLET & MOBILE
+    ========================================================= */
+    @media (max-width: 900px) {
+      section { padding-block: 72px; }
+
+      /* Nav */
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+
+      /* Hero */
+      #hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .hero-left {
+        padding: 120px 24px 60px;
+      }
+
+      .hero-right { display: none; }
+
+      /* Lawyers */
+      .lawyers-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .lawyer-card { padding: 40px 28px; }
+
+      /* About */
+      .equipo-grid,
+      .booking-grid,
+      .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+
+      /* Footer */
+      .footer-inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+      }
+
+      /* FAB */
+      .fab-group { bottom: 20px; right: 16px; }
+      .fab span { display: none; }
+      .fab { padding: 14px; border-radius: 50%; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title { font-size: 2.6rem; }
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===================================================
+       NAVBAR
+  =================================================== -->
+  <nav id="navbar" aria-label="Navegación principal">
+    <div class="container">
+      <div class="nav-inner">
+
+        <!-- Logo -->
+        <a href="#hero" class="nav-logo" aria-label="Inicio">
+          <span class="nav-logo-name">Martínez &amp; Rodríguez</span>
+          <span class="nav-logo-sub">Estudio Jurídico</span>
+        </a>
+
+        <!-- Desktop Links -->
+        <ul class="nav-links" role="list">
+          <li><a href="#abogados">Abogados</a></li>
+          <li><a href="#equipo">El Estudio</a></li>
+          <li><a href="#citas">Citas</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+
+        <!-- Desktop CTA -->
+        <a href="#citas" class="nav-cta">Agendar consulta</a>
+
+        <!-- Hamburger -->
+        <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Menú móvil">
+    <a href="#abogados" class="mobile-link">Abogados</a>
+    <a href="#equipo" class="mobile-link">El Estudio</a>
+    <a href="#citas" class="mobile-link">Citas</a>
+    <a href="#contacto" class="mobile-link">Contacto</a>
+  </nav>
+
+
+  <!-- ===================================================
+       HERO
+  =================================================== -->
+  <section id="hero" aria-labelledby="hero-title">
+
+    <!-- Decorative vertical line -->
+    <div class="hero-line" aria-hidden="true"></div>
+
+    <div class="hero-left">
+      <div class="hero-eyebrow reveal">
+        <span class="overline">Estudio Jurídico — Buenos Aires</span>
+      </div>
+
+      <h1 class="display hero-title reveal reveal-delay-1" id="hero-title">
+        Asesoramiento<br /><em>legal</em> que<br />protege lo<br />que importa.
+      </h1>
+
+      <p class="hero-tagline reveal reveal-delay-2">
+        Soluciones jurídicas claras, confiables y personalizadas.<br />
+        Más de 15 años de trayectoria acompañando a personas y empresas.
+      </p>
+
+      <div class="hero-actions reveal reveal-delay-3">
+        <a href="#citas" class="btn-primary">
+          <span>Agendar consulta</span>
+          <!-- Arrow icon -->
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a href="#abogados" class="btn-ghost">
+          Conocer al equipo
+          <!-- Down arrow -->
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M6 1v10M1 7l5 5 5-5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-right" aria-hidden="true">
+      <div class="hero-image-wrap">
+        <!-- Replace with a real <img> tag once a photo is available -->
+      </div>
+      <span class="hero-image-text">Est. 2008 · Buenos Aires, Argentina</span>
+    </div>
+
+  </section>
+
+
+  <!-- ===================================================
+       ABOGADOS
+  =================================================== -->
+  <section id="abogados" aria-labelledby="abogados-title">
+    <div class="container">
+
+      <div class="section-header reveal">
+        <p class="overline">Nuestros profesionales</p>
+        <h2 class="display section-title" id="abogados-title">
+          El equipo detrás<br />de cada caso
+        </h2>
+        <p class="section-body">
+          Cada abogado aporta una especialidad profunda y un trato cercano.
+          Juntos ofrecemos una cobertura jurídica completa y sólida.
+        </p>
+      </div>
+
+      <div class="lawyers-grid reveal">
+
+        <!-- Abogado 1 -->
+        <article class="lawyer-card">
+          <div class="lawyer-photo" aria-hidden="true">
+            <!-- Replace with: <img src="foto-martinez.jpg" alt="Dr. Carlos Martínez" /> -->
+            <div class="lawyer-avatar-placeholder">CM</div>
+          </div>
+
+          <div>
+            <h3 class="lawyer-name">Dr. Carlos Martínez</h3>
+            <p class="lawyer-specialty">Derecho Civil &amp; Comercial</p>
+          </div>
+
+          <div class="lawyer-divider" aria-hidden="true"></div>
+
+          <p class="lawyer-bio">
+            Abogado egresado de la Universidad de Buenos Aires con más de 18 años de
+            ejercicio profesional. Especialista en contratos, sucesiones y litigios
+            civiles. Docente universitario y árbitro certificado. Su enfoque combina
+            profundidad técnica con una comunicación clara y empática hacia el cliente.
+          </p>
+
+          <div class="lawyer-tags">
+            <span class="tag">Contratos</span>
+            <span class="tag">Sucesiones</span>
+            <span class="tag">Litigios</span>
+            <span class="tag">Mediación</span>
+          </div>
+        </article>
+
+        <!-- Abogado 2 -->
+        <article class="lawyer-card">
+          <div class="lawyer-photo" aria-hidden="true">
+            <!-- Replace with: <img src="foto-rodriguez.jpg" alt="Dra. Ana Rodríguez" /> -->
+            <div class="lawyer-avatar-placeholder">AR</div>
+          </div>
+
+          <div>
+            <h3 class="lawyer-name">Dra. Ana Rodríguez</h3>
+            <p class="lawyer-specialty">Derecho Laboral &amp; Familia</p>
+          </div>
+
+          <div class="lawyer-divider" aria-hidden="true"></div>
+
+          <p class="lawyer-bio">
+            Especialista en derecho del trabajo e individuos en situaciones de
+            vulnerabilidad laboral. Magíster en Derecho de Familia por la Universidad
+            Austral. Con más de 12 años de experiencia, representa tanto a
+            trabajadores como a empleadores con la misma dedicación y rigor técnico.
+          </p>
+
+          <div class="lawyer-tags">
+            <span class="tag">Derecho Laboral</span>
+            <span class="tag">Familia</span>
+            <span class="tag">Divorcio</span>
+            <span class="tag">Alimentos</span>
+          </div>
+        </article>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===================================================
+       NUESTRO EQUIPO / ABOUT
+  =================================================== -->
+  <section id="equipo" aria-labelledby="equipo-title">
+    <span class="equipo-bg-text" aria-hidden="true">Ley</span>
+
+    <div class="container">
+      <div class="equipo-grid">
+
+        <div class="equipo-text">
+          <div class="section-header reveal">
+            <p class="overline">El estudio</p>
+            <h2 class="display section-title" id="equipo-title">
+              Más de una década<br />de confianza
+            </h2>
+            <p class="section-body">
+              Martínez &amp; Rodríguez nació con la convicción de que el derecho debe
+              ser accesible, transparente y eficaz. Desde nuestro estudio en Buenos
+              Aires, acompañamos a personas, familias y empresas en los momentos
+              más importantes de su vida jurídica.
+            </p>
+            <p class="section-body" style="margin-top:16px;">
+              Creemos que cada caso merece atención singular. No tratamos expedientes,
+              tratamos personas. Por eso desde el primer contacto trabajamos para
+              entender su situación antes de proponer cualquier solución.
+            </p>
+          </div>
+        </div>
+
+        <div class="values-list reveal reveal-delay-1">
+
+          <div class="value-item">
+            <span class="value-number">I</span>
+            <div>
+              <h4 class="value-title">Confianza</h4>
+              <p class="value-desc">
+                La base de toda relación profesional. Mantenemos una comunicación
+                honesta y constante sobre el estado de cada caso.
+              </p>
+            </div>
+          </div>
+
+          <div class="value-item">
+            <span class="value-number">II</span>
+            <div>
+              <h4 class="value-title">Compromiso</h4>
+              <p class="value-desc">
+                Asumimos cada causa como propia. Nuestro objetivo no es simplemente
+                cumplir, sino superar las expectativas del cliente.
+              </p>
+            </div>
+          </div>
+
+          <div class="value-item">
+            <span class="value-number">III</span>
+            <div>
+              <h4 class="value-title">Transparencia</h4>
+              <p class="value-desc">
+                Honorarios claros, plazos reales y opiniones jurídicas sin
+                ambigüedades. Usted siempre sabe dónde está parado.
+              </p>
+            </div>
+          </div>
+
+          <div class="value-item">
+            <span class="value-number">IV</span>
+            <div>
+              <h4 class="value-title">Excelencia técnica</h4>
+              <p class="value-desc">
+                Formación continua, investigación constante y adhesión a los
+                más altos estándares del ejercicio profesional.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================================================
+       SISTEMA DE CITAS / BOOKING
+  =================================================== -->
+  <section id="citas" aria-labelledby="citas-title">
+    <!-- Decorative elements -->
+    <div class="deco-circle deco-circle-1" aria-hidden="true"></div>
+    <div class="deco-circle deco-circle-2" aria-hidden="true"></div>
+
+    <div class="container" style="position:relative;z-index:2;">
+      <div class="section-header reveal">
+        <p class="overline">Reserva online</p>
+        <h2 class="display section-title" id="citas-title">
+          Agendá tu consulta<br />en minutos
+        </h2>
+        <p class="section-body">
+          Seleccioná un horario disponible y confirmá tu cita directamente.
+          Nos sincronizamos automáticamente con el calendario del estudio.
+        </p>
+      </div>
+
+      <div class="booking-grid">
+
+        <!-- Google Calendar Embed -->
+        <div class="reveal">
+          <div class="calendar-wrapper">
+            <!--
+              INSTRUCCIONES PARA ACTIVAR EL CALENDARIO:
+              1. En Google Calendar, ir a Configuración del calendario.
+              2. Sección "Integrar calendario" → copiar el código de inserción.
+              3. Reemplazar el <div class="calendar-placeholder"> por el <iframe> de Google.
+
+              Ejemplo de código:
+              <iframe
+                src="https://calendar.google.com/calendar/embed?src=TU_CALENDARIO_ID&ctz=America%2FArgentina%2FBuenos_Aires"
+                style="border:0" width="100%" height="480" frameborder="0"
+                scrolling="no" title="Calendario de citas">
+              </iframe>
+            -->
+            <div class="calendar-placeholder">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="6" y="10" width="36" height="32" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M6 18h36" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M16 6v8M32 6v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <rect x="14" y="24" width="6" height="6" rx="1" fill="currentColor"/>
+                <rect x="28" y="24" width="6" height="6" rx="1" fill="currentColor"/>
+                <rect x="14" y="34" width="6" height="4" rx="1" fill="currentColor"/>
+              </svg>
+              <p style="font-size:0.85rem;">
+                Integrá aquí tu Google Calendar.<br />
+                <span style="font-size:0.75rem;opacity:0.6;">Ver instrucciones en el código fuente.</span>
+              </p>
+              <a href="https://calendar.google.com/calendar/appointments" target="_blank" rel="noopener" class="btn-booking" style="margin-top:8px;text-decoration:none;">
+                Reservar turno en Google →
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- How it works -->
+        <div class="booking-info reveal reveal-delay-2">
+
+          <div class="booking-step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <h4>Elegí fecha y hora</h4>
+              <p>Seleccioná el horario que mejor se adapte a tu agenda en el calendario integrado.</p>
+            </div>
+          </div>
+
+          <div class="booking-step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <h4>Completá tus datos</h4>
+              <p>Ingresá tu nombre, correo electrónico y una breve descripción del motivo de consulta.</p>
+            </div>
+          </div>
+
+          <div class="booking-step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <h4>Confirmación inmediata</h4>
+              <p>Recibirás un email de confirmación con el detalle de la cita y el enlace para reagendar si fuera necesario.</p>
+            </div>
+          </div>
+
+          <div class="booking-step">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <h4>Primera consulta</h4>
+              <p>Nos reunimos en nuestras oficinas o por videollamada según tu preferencia.</p>
+            </div>
+          </div>
+
+          <div class="booking-cta-wrap">
+            <a
+              href="https://calendar.google.com/calendar/appointments"
+              target="_blank"
+              rel="noopener"
+              class="btn-booking"
+            >
+              <!-- Calendar icon -->
+              <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="2" y="4" width="16" height="14" rx="2" stroke="currentColor" stroke-width="1.3"/>
+                <path d="M2 8h16" stroke="currentColor" stroke-width="1.3"/>
+                <path d="M6 2v4M14 2v4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+              </svg>
+              Agendar consulta
+            </a>
+            <p class="booking-note">Primera consulta orientativa gratuita de 20 minutos.</p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===================================================
+       CONTACTO
+  =================================================== -->
+  <section id="contacto" aria-labelledby="contacto-title">
+    <div class="container">
+
+      <div class="section-header reveal">
+        <p class="overline">Ponerse en contacto</p>
+        <h2 class="display section-title" id="contacto-title">
+          Hablemos de<br />tu situación
+        </h2>
+        <p class="section-body">
+          Estamos disponibles por WhatsApp, email o a través del formulario.
+          Respondemos dentro de las 24 horas hábiles.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+
+        <!-- Contact Methods -->
+        <div class="contact-methods reveal">
+
+          <!-- WhatsApp Estudio -->
+          <a
+            href="https://wa.me/5491100000000?text=Hola,%20quisiera%20agendar%20una%20consulta."
+            target="_blank"
+            rel="noopener"
+            class="contact-method"
+            aria-label="Contactar por WhatsApp"
+          >
+            <div class="cm-icon">
+              <!-- WhatsApp icon -->
+              <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+                <path d="M12 0C5.373 0 0 5.373 0 12c0 2.132.558 4.13 1.524 5.864L.057 23.41a.5.5 0 0 0 .614.614l5.546-1.467A11.946 11.946 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.886 0-3.649-.518-5.157-1.419l-.37-.22-3.291.87.87-3.291-.22-.37A9.962 9.962 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+              </svg>
+            </div>
+            <div class="cm-content">
+              <p class="cm-label">WhatsApp</p>
+              <p class="cm-title">Consulta por WhatsApp</p>
+              <p class="cm-sub">Respuesta rápida · Lun–Vie 9 a 18 hs</p>
+            </div>
+            <span class="cm-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <!-- Email Dr. Martínez -->
+          <a
+            href="mailto:c.martinez@estudiomr.com.ar?subject=Consulta%20Jurídica&body=Estimado%20Dr.%20Martínez,"
+            class="contact-method"
+            aria-label="Enviar email al Dr. Martínez"
+          >
+            <div class="cm-icon">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M2 8l10 6 10-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="cm-content">
+              <p class="cm-label">Email · Dr. Martínez</p>
+              <p class="cm-title">c.martinez@estudiomr.com.ar</p>
+              <p class="cm-sub">Derecho Civil &amp; Comercial</p>
+            </div>
+            <span class="cm-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <!-- Email Dra. Rodríguez -->
+          <a
+            href="mailto:a.rodriguez@estudiomr.com.ar?subject=Consulta%20Jurídica&body=Estimada%20Dra.%20Rodríguez,"
+            class="contact-method"
+            aria-label="Enviar email a la Dra. Rodríguez"
+          >
+            <div class="cm-icon">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M2 8l10 6 10-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="cm-content">
+              <p class="cm-label">Email · Dra. Rodríguez</p>
+              <p class="cm-title">a.rodriguez@estudiomr.com.ar</p>
+              <p class="cm-sub">Derecho Laboral &amp; Familia</p>
+            </div>
+            <span class="cm-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <!-- Dirección -->
+          <div class="contact-method" style="cursor:default;">
+            <div class="cm-icon" style="color:var(--gold);">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="cm-content">
+              <p class="cm-label">Oficina</p>
+              <p class="cm-title">Av. Corrientes 1234, Piso 5</p>
+              <p class="cm-sub">Ciudad Autónoma de Buenos Aires</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Contact Form -->
+        <div class="reveal reveal-delay-2">
+          <div id="formContainer">
+            <form class="contact-form" id="contactForm" novalidate>
+              <p class="overline" style="margin-bottom:20px;">Formulario de consulta</p>
+
+              <div class="form-group">
+                <label for="nombre">Nombre completo</label>
+                <input
+                  type="text"
+                  id="nombre"
+                  name="nombre"
+                  placeholder="Ej: Juan García"
+                  required
+                  autocomplete="name"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="email">Correo electrónico</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="Ej: juan@email.com"
+                  required
+                  autocomplete="email"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="abogado">Dirigido a</label>
+                <select id="abogado" name="abogado">
+                  <option value="">Cualquier abogado disponible</option>
+                  <option value="martinez">Dr. Carlos Martínez (Civil &amp; Comercial)</option>
+                  <option value="rodriguez">Dra. Ana Rodríguez (Laboral &amp; Familia)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="mensaje">Descripción de su consulta</label>
+                <textarea
+                  id="mensaje"
+                  name="mensaje"
+                  placeholder="Describa brevemente su situación para que podamos orientarle mejor..."
+                  required
+                  rows="5"
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn-submit">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M14 2L1 7l5 3 3 5 5-13z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+                </svg>
+                Enviar consulta
+              </button>
+            </form>
+
+            <!-- Success message (initially hidden) -->
+            <div class="form-success" id="formSuccess" aria-live="polite">
+              <h4>Consulta enviada ✓</h4>
+              <p>Nos pondremos en contacto dentro de las próximas 24 horas hábiles.<br />
+              También puede agendar su cita directamente en el calendario.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===================================================
+       FOOTER
+  =================================================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+
+        <div>
+          <p class="footer-brand-name">Martínez &amp; Rodríguez</p>
+          <p class="footer-brand-sub">Estudio Jurídico</p>
+          <p class="footer-bio">
+            Asesoramiento legal profesional, cercano y transparente
+            desde 2008. Especialistas en derecho civil, comercial, laboral y de familia.
+          </p>
+        </div>
+
+        <div>
+          <p class="footer-heading">Navegación</p>
+          <ul class="footer-list" role="list">
+            <li><a href="#hero">Inicio</a></li>
+            <li><a href="#abogados">Abogados</a></li>
+            <li><a href="#equipo">El Estudio</a></li>
+            <li><a href="#citas">Agendar cita</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="footer-heading">Contacto</p>
+          <ul class="footer-list" role="list">
+            <li><a href="mailto:info@estudiomr.com.ar">info@estudiomr.com.ar</a></li>
+            <li><a href="tel:+5491100000000">+54 9 11 0000-0000</a></li>
+            <li><a href="#">Av. Corrientes 1234, P. 5</a></li>
+            <li><a href="#">CABA, Argentina</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2025 Martínez &amp; Rodríguez Estudio Jurídico. Todos los derechos reservados.</span>
+        <span>Diseño: Estudio MR</span>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- ===================================================
+       FLOATING ACTION BUTTONS
+  =================================================== -->
+  <div class="fab-group" role="complementary" aria-label="Acciones rápidas">
+
+    <!-- WhatsApp FAB -->
+    <a
+      href="https://wa.me/5491100000000?text=Hola,%20quisiera%20consultar%20sobre%20una%20situación%20legal."
+      target="_blank"
+      rel="noopener"
+      class="fab fab-wa"
+      aria-label="Contactar por WhatsApp"
+    >
+      <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+        <path d="M12 0C5.373 0 0 5.373 0 12c0 2.132.558 4.13 1.524 5.864L.057 23.41a.5.5 0 0 0 .614.614l5.546-1.467A11.946 11.946 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.886 0-3.649-.518-5.157-1.419l-.37-.22-3.291.87.87-3.291-.22-.37A9.962 9.962 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+      </svg>
+      <span>WhatsApp</span>
+    </a>
+
+    <!-- Calendar FAB -->
+    <a
+      href="#citas"
+      class="fab fab-calendar"
+      aria-label="Agendar cita"
+    >
+      <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="2" y="4" width="16" height="14" rx="2" stroke="currentColor" stroke-width="1.3"/>
+        <path d="M2 8h16" stroke="currentColor" stroke-width="1.3"/>
+        <path d="M6 2v4M14 2v4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+        <rect x="6" y="12" width="3" height="3" rx="0.5" fill="currentColor"/>
+        <rect x="11" y="12" width="3" height="3" rx="0.5" fill="currentColor"/>
+      </svg>
+      <span>Agendar</span>
+    </a>
+
+  </div>
+
+
+  <!-- ===================================================
+       JAVASCRIPT
+  =================================================== -->
+  <script>
+    /* ------------------------------------------------
+       NAVBAR – scroll behavior
+    ------------------------------------------------ */
+    const navbar = document.getElementById('navbar');
+
+    const handleScroll = () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll(); // Run on load
+
+
+    /* ------------------------------------------------
+       MOBILE MENU
+    ------------------------------------------------ */
+    const hamburger    = document.getElementById('hamburger');
+    const mobileMenu   = document.getElementById('mobileMenu');
+    const mobileLinks  = mobileMenu.querySelectorAll('.mobile-link');
+
+    const toggleMenu = () => {
+      const isOpen = hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-expanded', String(isOpen));
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    };
+
+    const closeMenu = () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    };
+
+    hamburger.addEventListener('click', toggleMenu);
+    mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
+
+
+    /* ------------------------------------------------
+       INTERSECTION OBSERVER – reveal animations
+    ------------------------------------------------ */
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    // Observe all .reveal elements
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // Trigger hero elements immediately (above the fold)
+    document.querySelectorAll('#hero .reveal').forEach(el => el.classList.add('visible'));
+
+
+    /* ------------------------------------------------
+       CONTACT FORM – client-side validation & submit
+       Replace with your actual backend / EmailJS / FormSpree
+    ------------------------------------------------ */
+    const contactForm   = document.getElementById('contactForm');
+    const formSuccess   = document.getElementById('formSuccess');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const nombre  = document.getElementById('nombre').value.trim();
+      const email   = document.getElementById('email').value.trim();
+      const mensaje = document.getElementById('mensaje').value.trim();
+
+      // Basic validation
+      if (!nombre || !email || !mensaje) {
+        alert('Por favor completá todos los campos obligatorios.');
+        return;
+      }
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        alert('Por favor ingresá un email válido.');
+        return;
+      }
+
+      /*
+        INTEGRACIÓN CON BACKEND:
+        Reemplazá la siguiente línea de simulación con una llamada real:
+
+        fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ nombre, email, mensaje })
+        });
+
+        O usá FormSpree:
+        contactForm.setAttribute('action', 'https://formspree.io/f/TU_ID');
+        contactForm.setAttribute('method', 'POST');
+      */
+
+      // Simulated success (remove this block when integrating real backend)
+      contactForm.style.display    = 'none';
+      formSuccess.classList.add('visible');
+    });
+
+
+    /* ------------------------------------------------
+       SMOOTH ANCHOR SCROLLING with offset for navbar
+    ------------------------------------------------ */
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', (e) => {
+        const targetId = anchor.getAttribute('href');
+        if (targetId === '#') return;
+
+        const target = document.querySelector(targetId);
+        if (!target) return;
+
+        e.preventDefault();
+
+        const navHeight = navbar.offsetHeight;
+        const top = target.getBoundingClientRect().top + window.scrollY - navHeight - 20;
+
+        window.scrollTo({ top, behavior: 'smooth' });
+      });
+    });
+  </script>
+
+</body>
+</html>
